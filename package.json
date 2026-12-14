@@ -1,6 +1,6 @@
 {
   "name": "vultr-action",
-  "version": "3.0",
+  "version": "3.0.1",
   "scripts": {
     "build": "ncc build src/index.ts -o dist --license licenses.txt"
   },
