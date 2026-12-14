@@ -1,7 +1,7 @@
 import { getInput } from "@actions/core";
 
 export const VULTR_OS_ID_BY_OS = {
-  alpine: '2076', // Alpine Linux x64
+  alpine: '2900', // Alpine Linux 3.25 x64
   core: '391', // Fedora CoreOS Stable
   flatcar: '2075', // Flatcar Container Linux LTS x64
   ubuntu: '1743', // Ubuntu 22.04 LTS x64

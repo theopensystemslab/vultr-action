@@ -11,6 +11,9 @@ import { sleep } from "./common";
 const PAGINATION_DEFAULT = 100;
 const UNINITIALISED_IP_ADDRESS = "0.0.0.0";
 
+const describeFailure = (res: unknown): string =>
+  res instanceof Error ? `: ${res.message}` : "";
+
 const getRecords = async (
   vultr: Vultr,
   domain: string,
@@ -86,9 +89,10 @@ export const createDnsRecord = async (
     type,
     data,
   });
-  // vultr-node doesn't necessarily throw a proper error if record creation fails
   if (!res?.record)
-    throw new Error(`failed to create ${type} record at domain ${domain}`);
+    throw new Error(
+      `failed to create ${type} record at domain ${domain}${describeFailure(res)}`,
+    );
   return res.record;
 };
 
@@ -123,10 +127,9 @@ export const createInstance = async (
     tags: [tag], // 'tag' is deprecated
     sshkey_id: sshKeyIds,
   });
-  // vultr-node doesn't necessarily throw a proper error if instance creation fails
   if (!res?.instance)
     throw new Error(
-      `failed to create instance at hostname ${host} with tag ${tag}`,
+      `failed to create instance at hostname ${host} with tag ${tag}${describeFailure(res)}`,
     );
   return res.instance;
 };

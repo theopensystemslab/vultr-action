@@ -35292,6 +35292,8 @@ exports.confirmInstanceIsReady = exports.getIpAddress = exports.destroyInstance 
 const common_1 = __nccwpck_require__(9128);
 const PAGINATION_DEFAULT = 100;
 const UNINITIALISED_IP_ADDRESS = "0.0.0.0";
+// vultr-node catches failed requests and returns the Error instead of throwing it
+const describeFailure = (res) => res instanceof Error ? `: ${res.message}` : "";
 const getRecords = async (vultr, domain, cursor = undefined) => {
     return await vultr.dns.listRecords({
         "dns-domain": domain,
@@ -35343,9 +35345,8 @@ const createDnsRecord = async (vultr, domain, name, type, data) => {
         type,
         data,
     });
-    // vultr-node doesn't necessarily throw a proper error if record creation fails
     if (!res?.record)
-        throw new Error(`failed to create ${type} record at domain ${domain}`);
+        throw new Error(`failed to create ${type} record at domain ${domain}${describeFailure(res)}`);
     return res.record;
 };
 exports.createDnsRecord = createDnsRecord;
@@ -35367,9 +35368,8 @@ const createInstance = async (vultr, region, plan, domain, id, osId, tag, sshKey
         tags: [tag], // 'tag' is deprecated
         sshkey_id: sshKeyIds,
     });
-    // vultr-node doesn't necessarily throw a proper error if instance creation fails
     if (!res?.instance)
-        throw new Error(`failed to create instance at hostname ${host} with tag ${tag}`);
+        throw new Error(`failed to create instance at hostname ${host} with tag ${tag}${describeFailure(res)}`);
     return res.instance;
 };
 exports.createInstance = createInstance;
@@ -35445,7 +35445,7 @@ Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.getDurationSeconds = exports.getOsId = exports.getVar = exports.sleep = exports.VULTR_OS_ID_BY_OS = void 0;
 const core_1 = __nccwpck_require__(9999);
 exports.VULTR_OS_ID_BY_OS = {
-    alpine: '2076', // Alpine Linux x64
+    alpine: '2900', // Alpine Linux 3.25 x64
     core: '391', // Fedora CoreOS Stable
     flatcar: '2075', // Flatcar Container Linux LTS x64
     ubuntu: '1743', // Ubuntu 22.04 LTS x64
